@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qalb &amp; Quran — Daily Quran Habit, Prayer Times &amp; Verse Search</title>
+    <meta
+      name="description"
+      content="A serene, framework-free Islamic web companion inspired by Quranly, featuring daily Quran reading habits, accurate prayer times with live countdowns, and full verse search in plain HTML, CSS, and JavaScript."
+    />
+    <meta property="og:title" content="Qalb &amp; Quran — Daily Quran Habit, Prayer Times &amp; Verse Search" />
+    <meta
+      property="og:description"
+      content="A serene, framework-free Islamic web companion inspired by Quranly, featuring daily Quran reading habits, accurate prayer times with live countdowns, and full verse search in plain HTML, CSS, and JavaScript."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Lateef:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Reem+Kufi:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Top Navigation Bar: Strict 3-Zone Contract -->
+    <header class="site-header">
+      <div class="header-inner">
+        <!-- Zone 1: Brand Title (single text element, one line) -->
+        <a href="#habit-dashboard" class="brand-wordmark">Qalb &amp; Quran</a>
+
+        <!-- Zone 2: 4–5 Nav Links (1–2 word labels, single-line) -->
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="#habit-dashboard" class="nav-link active" data-nav="habit-dashboard">Daily Habit</a>
+          <a href="#prayer-times" class="nav-link" data-nav="prayer-times">Prayer Times</a>
+          <a href="#tasbih-adhkar" class="nav-link" data-nav="tasbih-adhkar">Tasbih &amp; Adhkar</a>
+          <a href="#verse-search" class="nav-link" data-nav="verse-search">Verse Search</a>
+          <a href="#surah-reader" class="nav-link" data-nav="surah-reader">Surah Reader</a>
+        </nav>
+
+        <!-- Zone 3: 1 Primary Action -->
+        <div class="header-action">
+          <button type="button" id="open-log-modal-btn" class="btn-primary">Log Reading</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Operational Utility & Workspace Strip (Below Header) -->
+    <div class="utility-ribbon" role="region" aria-label="Current Date, Location and Appearance Controls">
+      <div class="container utility-inner">
+        <div class="utility-meta">
+          <span id="gregorian-date-display">Sunday, 8 November 2026</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span id="hijri-date-display">28 Jumada al-Ula 1448 AH</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span id="active-location-label">Mecca, Saudi Arabia</span>
+        </div>
+        <div class="utility-controls">
+          <!-- Color Theme Palette Swatches & Selector -->
+          <div class="appearance-control-item" role="group" aria-label="Color Theme Palette">
+            <div class="theme-swatch-row" id="theme-swatch-group">
+              <button
+                type="button"
+                class="theme-swatch-btn active"
+                data-color-theme="monochrome"
+                title="Grey, Black & White (Monochrome)"
+                aria-label="Grey, Black & White Theme"
+              >
+                <span class="swatch-circle swatch-monochrome"></span>
+              </button>
+              <button
+                type="button"
+                class="theme-swatch-btn"
+                data-color-theme="emerald"
+                title="Makkah Emerald & Antique Gold"
+                aria-label="Makkah Emerald & Gold Theme"
+              >
+                <span class="swatch-circle swatch-emerald"></span>
+              </button>
+              <button
+                type="button"
+                class="theme-swatch-btn"
+                data-color-theme="sapphire"
+                title="Royal Sapphire & Celestial Silver"
+                aria-label="Royal Sapphire Theme"
+              >
+                <span class="swatch-circle swatch-sapphire"></span>
+              </button>
+              <button
+                type="button"
+                class="theme-swatch-btn"
+                data-color-theme="sand"
+                title="Desert Parchment & Warm Bronze"
+                aria-label="Desert Parchment Theme"
+              >
+                <span class="swatch-circle swatch-sand"></span>
+              </button>
+              <button
+                type="button"
+                class="theme-swatch-btn"
+                data-color-theme="teal"
+                title="Ottoman Turquoise & Brass"
+                aria-label="Ottoman Turquoise Theme"
+              >
+                <span class="swatch-circle swatch-teal"></span>
+              </button>
+              <button
+                type="button"
+                class="theme-swatch-btn"
+                data-color-theme="amethyst"
+                title="Andalusian Plum & Rose Gold"
+                aria-label="Andalusian Plum Theme"
+              >
+                <span class="swatch-circle swatch-amethyst"></span>
+              </button>
+            </div>
+            <label for="color-theme-select" class="sr-only">Choose Theme Color</label>
+            <select id="color-theme-select" class="utility-mini-select" aria-label="Choose Theme Color">
+              <option value="monochrome">Theme: Grey, Black &amp; White</option>
+              <option value="emerald">Theme: Makkah Emerald &amp; Gold</option>
+              <option value="sapphire">Theme: Royal Sapphire</option>
+              <option value="sand">Theme: Desert Parchment</option>
+              <option value="teal">Theme: Ottoman Turquoise</option>
+              <option value="amethyst">Theme: Andalusian Plum</option>
+            </select>
+          </div>
+
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+
+          <!-- Arabic Font Style Selector -->
+          <div class="appearance-control-item">
+            <label for="arabic-font-select" class="sr-only">Arabic Font Style</label>
+            <select id="arabic-font-select" class="utility-mini-select" aria-label="Arabic Font Style">
+              <option value="amiri">Arabic Font: Amiri (Uthmani)</option>
+              <option value="scheherazade">Arabic Font: Scheherazade (Mushaf Naskh)</option>
+              <option value="lateef">Arabic Font: Lateef (Indo-Pak Script)</option>
+              <option value="notonaskh">Arabic Font: Noto Naskh (Clear Modern)</option>
+              <option value="reemkufi">Arabic Font: Reem Kufi (Calligraphic)</option>
+            </select>
+          </div>
+
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+
+          <!-- Adjustable Font Size Stepper -->
+          <div class="appearance-control-item font-size-stepper" role="group" aria-label="Adjust Font Size">
+            <button
+              type="button"
+              id="font-size-decrease-btn"
+              class="font-step-btn"
+              title="Decrease Arabic & Translation Font Size"
+              aria-label="Decrease Font Size"
+            >
+              A&minus;
+            </button>
+            <span id="font-size-label" class="font-size-readout tabular-nums">100%</span>
+            <button
+              type="button"
+              id="font-size-increase-btn"
+              class="font-step-btn"
+              title="Increase Arabic & Translation Font Size"
+              aria-label="Increase Font Size"
+            >
+              A+
+            </button>
+          </div>
+
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+
+          <button type="button" id="goal-settings-btn" class="btn-text-control">Adjust Daily Goal</button>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <button type="button" id="theme-toggle-btn" class="btn-text-control" aria-label="Toggle Light or Dark Mode">
+            <span id="theme-toggle-label">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main class="main-canvas">
+      <!-- SECTION 1: Quranly-Inspired Daily Habit & Next Prayer Hero Split -->
+      <section id="habit-dashboard" class="section-block hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <!-- Left Column: Quranly Daily Reading Habit Card -->
+            <div class="surface-card habit-hero-card">
+              <div class="card-kicker">
+                <span>Daily Quran Companion</span>
+                <span class="meta-sep" aria-hidden="true">&middot;</span>
+                <span id="streak-status-text" class="tabular-nums">5 Day Streak</span>
+              </div>
+
+              <div class="habit-main-split">
+                <div class="habit-copy">
+                  <h1 class="hero-headline">Build a serene, unbroken bond with the Quran.</h1>
+                  <p class="hero-subtext">
+                    Track your daily verses, reflect with clarity, and guard your five daily prayers in a calm, distraction-free sanctuary.
+                  </p>
+
+                  <div class="habit-stats-row habit-stats-aesthetic">
+                    <div class="stat-item stat-item-highlighted">
+                      <span class="stat-label">Today's Progress</span>
+                      <span class="stat-value stat-value-accent tabular-nums" id="verses-read-today">0 / 20 verses</span>
+                    </div>
+                    <div class="stat-divider" aria-hidden="true"></div>
+                    <div class="stat-item stat-item-highlighted">
+                      <span class="stat-label">Reading Time</span>
+                      <span class="stat-value stat-value-bronze tabular-nums" id="minutes-read-today">0 mins</span>
+                    </div>
+                    <div class="stat-divider" aria-hidden="true"></div>
+                    <div class="stat-item stat-item-highlighted">
+                      <span class="stat-label">Last Read Sanctuary</span>
+                      <span class="stat-value stat-value-serif" id="last-read-reference">Al-Mulk &middot; 67:1</span>
+                    </div>
+                  </div>
+
+                  <div class="habit-actions-row">
+                    <button type="button" id="continue-reading-btn" class="btn-primary">
+                      Continue Surah Al-Mulk
+                    </button>
+                    <button type="button" id="quick-add-verses-btn" class="btn-secondary">
+                      +5 Verses Read
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Circular SVG Progress Ring (Quranly signature visual) -->
+                <div class="habit-ring-wrapper" aria-label="Daily verse goal progress">
+                  <div class="progress-ring-box">
+                    <svg class="progress-ring-svg" viewBox="0 0 160 160" role="img" aria-labelledby="ring-title">
+                      <title id="ring-title">Daily Quran Verse Goal Progress</title>
+                      <circle
+                        class="ring-track"
+                        cx="80"
+                        cy="80"
+                        r="66"
+                        fill="none"
+                        stroke-width="10"
+                      ></circle>
+                      <circle
+                        id="habit-progress-circle"
+                        class="ring-fill"
+                        cx="80"
+                        cy="80"
+                        r="66"
+                        fill="none"
+                        stroke-width="10"
+                        stroke-linecap="round"
+                        stroke-dasharray="414.69"
+                        stroke-dashoffset="414.69"
+                      ></circle>
+                    </svg>
+                    <div class="ring-center-content">
+                      <span class="ring-percentage tabular-nums" id="habit-ring-percent">0%</span>
+                      <span class="ring-caption" id="habit-ring-caption">Daily Goal</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7-Day Quranly Consistency Strip + D3 Bar Chart -->
+              <div class="weekly-tracker-strip">
+                <div class="weekly-header">
+                  <div class="weekly-header-left">
+                    <span class="weekly-title">This Week's Consistency (Past 7 Days)</span>
+                    <span class="weekly-total-pill tabular-nums" id="weekly-verses-total-summary">
+                      121 Verses This Week &middot; Avg 17/day
+                    </span>
+                  </div>
+                  <span class="weekly-hint">Click any bar or day pill to log or toggle verses</span>
+                </div>
+
+                <!-- D3 SVG Bar Chart Container -->
+                <div
+                  id="weekly-d3-chart-container"
+                  class="weekly-d3-chart-box"
+                  role="region"
+                  aria-label="D3 bar chart of verses read over the past 7 days"
+                ></div>
+
+                <div class="week-days-row" id="week-days-container" role="group" aria-label="Weekly reading habit days">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Next Prayer Live Countdown & Daily Verse Highlight -->
+            <div class="hero-side-column">
+              <!-- Live Next Prayer Focus Card -->
+              <div class="surface-card next-prayer-card">
+                <div class="card-kicker">
+                  <span>Next Obligatory Prayer</span>
+                  <span class="meta-sep" aria-hidden="true">&middot;</span>
+                  <span id="next-prayer-city-tag">Mecca</span>
+                </div>
+                <div class="next-prayer-main">
+                  <div>
+                    <h2 class="next-prayer-name" id="hero-next-prayer-name">Asr</h2>
+                    <p class="next-prayer-time tabular-nums" id="hero-next-prayer-time">15:32</p>
+                  </div>
+                  <div class="countdown-box">
+                    <span class="countdown-label">Time Remaining</span>
+                    <span class="countdown-clock tabular-nums" id="hero-prayer-countdown">-01:42:18</span>
+                  </div>
+                </div>
+                <div class="prayer-mini-schedule" id="hero-mini-schedule">
+                  <!-- Populated dynamically with Fajr, Dhuhr, Asr, Maghrib, Isha -->
+                </div>
+                <div class="hero-prayer-alert-row">
+                  <span class="prayer-alert-status-pill" id="hero-prayer-alert-status">
+                    <span class="alert-dot" id="hero-alert-dot" aria-hidden="true"></span>
+                    <span id="hero-alert-status-label">5-Min Pre-Salah Alert: Off</span>
+                  </span>
+                  <button
+                    type="button"
+                    id="hero-prayer-alert-toggle"
+                    class="btn-text-action"
+                    aria-pressed="false"
+                  >
+                    Opt-In Alert
+                  </button>
+                </div>
+              </div>
+
+              <!-- Verse of the Moment Card -->
+              <div class="surface-card daily-ayah-card">
+                <div class="card-kicker">
+                  <span>Verse of Reflection</span>
+                  <span class="meta-sep" aria-hidden="true">&middot;</span>
+                  <span id="daily-ayah-ref">Surah Ash-Sharh &middot; 94:5–6</span>
+                </div>
+                <p class="arabic-display-sm" id="daily-ayah-arabic" dir="rtl" lang="ar">
+                  فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا
+                </p>
+                <p class="verse-roman-translit" id="daily-ayah-roman">
+                  Fa-inna ma'al-'usri yusra, inna ma'al-'usri yusra.
+                </p>
+                <p class="ayah-translation-sm" id="daily-ayah-translation">
+                  "So, verily, with every hardship comes ease. Verily, with every hardship comes ease."
+                </p>
+                <div class="card-footer-actions">
+                  <button type="button" id="cycle-daily-ayah-btn" class="btn-text-action">Next Reflection</button>
+                  <span class="meta-sep" aria-hidden="true">&middot;</span>
+                  <button type="button" id="save-daily-ayah-btn" class="btn-text-action">Bookmark Verse</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Prayer Times & Salah Tracker -->
+      <section id="prayer-times" class="section-block">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="section-kicker">Astronomical Timings &amp; Salah Log</div>
+              <h2 class="section-title">Daily Prayer Times</h2>
+            </div>
+
+            <!-- Interactive City & Calculation Method Controls -->
+            <div class="prayer-controls-bar">
+              <div class="control-group">
+                <label for="city-select" class="sr-only">Select City</label>
+                <select id="city-select" class="select-control" aria-label="Select City">
+                  <option value="Mecca,Saudi Arabia,21.4225,39.8262">Mecca, Saudi Arabia</option>
+                  <option value="Medina,Saudi Arabia,24.4672,39.6112">Medina, Saudi Arabia</option>
+                  <option value="Cairo,Egypt,30.0444,31.2357">Cairo, Egypt</option>
+                  <option value="Istanbul,Turkey,41.0082,28.9784">Istanbul, Turkey</option>
+                  <option value="London,United Kingdom,51.5074,-0.1278">London, United Kingdom</option>
+                  <option value="New York,United States,40.7128,-74.0060">New York, United States</option>
+                  <option value="Toronto,Canada,43.6532,-79.3832">Toronto, Canada</option>
+                  <option value="Dubai,United Arab Emirates,25.2048,55.2708">Dubai, UAE</option>
+                  <option value="Kuala Lumpur,Malaysia,3.1390,101.6869">Kuala Lumpur, Malaysia</option>
+                  <option value="Jakarta,Indonesia,-6.2088,106.8456">Jakarta, Indonesia</option>
+                  <option value="Karachi,Pakistan,24.8607,67.0011">Karachi, Pakistan</option>
+                  <option value="Dhaka,Bangladesh,23.8103,90.4125">Dhaka, Bangladesh</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="method-select" class="sr-only">Calculation Method</label>
+                <select id="method-select" class="select-control" aria-label="Calculation Method">
+                  <option value="4">Umm al-Qura University, Makkah</option>
+                  <option value="3">Muslim World League (MWL)</option>
+                  <option value="2">Islamic Society of North America (ISNA)</option>
+                  <option value="5">Egyptian General Authority of Survey</option>
+                  <option value="1">University of Islamic Sciences, Karachi</option>
+                </select>
+              </div>
+
+              <button type="button" id="detect-gps-btn" class="btn-secondary">
+                Use My Location
+              </button>
+
+              <button
+                type="button"
+                id="toggle-prayer-alerts-btn"
+                class="btn-secondary prayer-alert-optin-btn"
+                aria-pressed="false"
+              >
+                <span class="alert-dot" id="prayer-section-alert-dot" aria-hidden="true"></span>
+                <span id="toggle-prayer-alerts-label">Enable 5-Min Prayer Alerts</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Subtle 5-Minute Pre-Prayer Notification Banner (Hidden unless triggered or previewed while opted-in) -->
+          <div
+            id="prayer-pre-alert-banner"
+            class="prayer-pre-alert-banner hidden"
+            role="status"
+            aria-live="polite"
+          >
+            <div class="prayer-pre-alert-content">
+              <span class="prayer-pre-alert-kicker">5-Minute Pre-Salah Sanctuary Reminder</span>
+              <p class="prayer-pre-alert-message" id="prayer-pre-alert-message">
+                Asr prayer is in 5 minutes (15:32). Pause worldly tasks and prepare for Wudu.
+              </p>
+            </div>
+            <div class="prayer-pre-alert-actions">
+              <button type="button" id="dismiss-prayer-alert-btn" class="btn-text-control">
+                Dismiss
+              </button>
+            </div>
+          </div>
+
+          <!-- 6-Column Prayer Time Cards (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) -->
+          <div class="prayer-cards-grid" id="prayer-cards-container">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+
+          <!-- Salah Habit Summary Strip -->
+          <div class="salah-summary-bar">
+            <div class="salah-summary-meta">
+              <span id="salah-completed-count" class="tabular-nums">0 of 5 obligatory prayers logged today</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span id="qibla-direction-text" class="tabular-nums">Qibla Bearing: 214.2&deg; SW</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span id="prayer-alert-permission-note" class="prayer-alert-meta-note">
+                Browser Notifications: Opt-in off (alerts 5 mins before Salah)
+              </span>
+            </div>
+            <div class="salah-summary-actions">
+              <button
+                type="button"
+                id="test-prayer-alert-btn"
+                class="btn-text-control hidden"
+                title="Send a subtle preview of the 5-minute pre-prayer notification"
+              >
+                Preview 5-Min Alert
+              </button>
+              <button type="button" id="mark-all-prayers-btn" class="btn-text-action">
+                Mark All 5 Prayed Today
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2.5: Digital Tasbih Counter & Daily Adhkar Sanctuary -->
+      <section id="tasbih-adhkar" class="section-block">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="section-kicker">Remembrance of Allah &amp; Sunnah Supplications</div>
+              <h2 class="section-title">Digital Tasbih &amp; Daily Adhkar</h2>
+            </div>
+            <div class="utility-meta">
+              <span id="tasbih-today-summary" class="tabular-nums">Total Dhikr Today: 0</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span id="adhkar-progress-summary" class="tabular-nums">Adhkar Completed: 0 / 4</span>
+            </div>
+          </div>
+
+          <div class="tasbih-adhkar-grid">
+            <!-- Left Column: Interactive Tasbih Counter -->
+            <div class="surface-card tasbih-counter-card">
+              <div class="tasbih-top-controls">
+                <div class="card-kicker">
+                  <span>Interactive Tasbih Beads</span>
+                  <span class="meta-sep" aria-hidden="true">&middot;</span>
+                  <span id="tasbih-round-label" class="tabular-nums">Round 1</span>
+                </div>
+                <div class="control-group">
+                  <label for="tasbih-preset-select" class="sr-only">Choose Dhikr Phrase</label>
+                  <select id="tasbih-preset-select" class="select-control" aria-label="Choose Dhikr Phrase">
+                    <!-- Populated by app.js -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- Selected Dhikr Display -->
+              <div class="tasbih-phrase-box">
+                <p class="tasbih-arabic-phrase" id="tasbih-arabic-display" dir="rtl" lang="ar">
+                  سُبْحَانَ اللَّهِ
+                </p>
+                <p class="tasbih-translit" id="tasbih-translit-display">SubhanAllah</p>
+                <p class="tasbih-meaning" id="tasbih-meaning-display">"Glory be to Allah"</p>
+              </div>
+
+              <!-- Interactive Circular SVG Counter Ring with On-Circle Dhikr Option -->
+              <div class="tasbih-ring-area">
+                <div
+                  id="tasbih-circle-counter"
+                  class="progress-ring-box tasbih-ring-box tasbih-interactive-circle"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Tap circle to count Dhikr (+1)"
+                >
+                  <svg class="progress-ring-svg tasbih-ring-svg" viewBox="0 0 220 220" role="img" aria-labelledby="tasbih-ring-title">
+                    <title id="tasbih-ring-title">Interactive Tasbih Counter Circle</title>
+                    <circle
+                      class="ring-track"
+                      cx="110"
+                      cy="110"
+                      r="94"
+                      fill="none"
+                      stroke-width="12"
+                    ></circle>
+                    <circle
+                      id="tasbih-progress-circle"
+                      class="ring-fill"
+                      cx="110"
+                      cy="110"
+                      r="94"
+                      fill="none"
+                      stroke-width="12"
+                      stroke-linecap="round"
+                      stroke-dasharray="590.62"
+                      stroke-dashoffset="590.62"
+                    ></circle>
+                  </svg>
+
+                  <div class="ring-center-content tasbih-circle-inner">
+                    <button
+                      type="button"
+                      id="tasbih-circle-dhikr-option"
+                      class="tasbih-circle-dhikr-pill"
+                      title="Click to switch Dhikr phrase on circle"
+                    >
+                      <span id="tasbih-circle-arabic" class="tasbih-circle-ar" lang="ar" dir="rtl">سُبْحَانَ اللَّهِ</span>
+                      <span id="tasbih-circle-translit" class="tasbih-circle-tr">SubhanAllah ↻</span>
+                    </button>
+
+                    <span class="tasbih-count-big tabular-nums" id="tasbih-current-count">0</span>
+                    <span class="ring-caption tabular-nums" id="tasbih-target-caption">of 33</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Target Selector -->
+              <div class="tasbih-target-row" role="group" aria-label="Tasbih Target Count">
+                <span class="filter-label">Target:</span>
+                <div class="segmented-filter-group" id="tasbih-target-buttons">
+                  <button type="button" class="filter-tab active" data-tasbih-target="33">33</button>
+                  <button type="button" class="filter-tab" data-tasbih-target="34">34</button>
+                  <button type="button" class="filter-tab" data-tasbih-target="99">99</button>
+                  <button type="button" class="filter-tab" data-tasbih-target="100">100</button>
+                </div>
+              </div>
+
+              <div class="tasbih-bottom-actions">
+                <button type="button" id="tasbih-next-phrase-btn" class="btn-text-action">Switch Dhikr Option</button>
+                <span class="meta-sep" aria-hidden="true">&middot;</span>
+                <button type="button" id="tasbih-reset-btn" class="btn-text-control">Reset Counter</button>
+              </div>
+            </div>
+
+            <!-- Right Column: Morning, Evening & After-Salah Adhkar -->
+            <div class="adhkar-column">
+              <div class="adhkar-toolbar">
+                <div class="segmented-filter-group" id="adhkar-category-tabs" role="tablist" aria-label="Adhkar Categories">
+                  <button type="button" class="filter-tab active" data-adhkar-cat="morning">Morning Adhkar</button>
+                  <button type="button" class="filter-tab" data-adhkar-cat="evening">Evening Adhkar</button>
+                  <button type="button" class="filter-tab" data-adhkar-cat="salah">After Prayer</button>
+                </div>
+                <button type="button" id="reset-adhkar-btn" class="btn-text-control">Reset Counts</button>
+              </div>
+
+              <div id="adhkar-cards-container" class="adhkar-list-stack">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Quran Verse Search & Thematic Explorer -->
+      <section id="verse-search" class="section-block">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="section-kicker">Full-Text &amp; Reference Lookup</div>
+              <h2 class="section-title">Search the Noble Quran</h2>
+            </div>
+            <div class="search-result-meta">
+              <span id="search-status-count" class="tabular-nums">Showing curated verses</span>
+            </div>
+          </div>
+
+          <!-- Search Input & Topic Filter Controls -->
+          <div class="surface-card search-panel">
+            <form id="verse-search-form" class="search-bar-form" role="search">
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="verse-search-input"
+                  class="search-input"
+                  placeholder="Search by keyword (e.g. patience, mercy, light) or verse reference (e.g. 2:255, 94:5, 36:1)..."
+                  autocomplete="off"
+                  aria-label="Search Quran verses by keyword or reference"
+                />
+                <button type="button" id="clear-search-btn" class="btn-clear-search hidden" aria-label="Clear search query">
+                  Clear
+                </button>
+              </div>
+              <button type="submit" id="execute-search-btn" class="btn-primary">
+                Search Verses
+              </button>
+            </form>
+
+            <!-- Interactive Topic Filter Tabs (Segmented Button Controls) -->
+            <div class="topic-filter-row" role="toolbar" aria-label="Filter verses by theme">
+              <span class="filter-label">Themes:</span>
+              <div class="segmented-filter-group" id="topic-buttons-container">
+                <button type="button" class="filter-tab active" data-topic="all">All Featured</button>
+                <button type="button" class="filter-tab" data-topic="patience">Patience &amp; Ease</button>
+                <button type="button" class="filter-tab" data-topic="mercy">Mercy &amp; Forgiveness</button>
+                <button type="button" class="filter-tab" data-topic="guidance">Light &amp; Guidance</button>
+                <button type="button" class="filter-tab" data-topic="gratitude">Gratitude &amp; Peace</button>
+                <button type="button" class="filter-tab" data-topic="dua">Quranic Duas</button>
+              </div>
+            </div>
+
+            <!-- Quranic Waqf (Stop / Slow / Go) Recitation Symbols Guide -->
+            <div class="waqf-guide-strip" aria-label="Quranic Recitation Stop, Slow, and Go Symbols Legend">
+              <div class="waqf-guide-header">
+                <span class="waqf-guide-title">Recitation Symbols Guide — رموزِ اوقاف:</span>
+              </div>
+              <div class="waqf-legend-items">
+                <span class="waqf-legend-item">
+                  <strong class="waqf-badge waqf-stop" lang="ar">مـ</strong>
+                  <span>Stop (<span class="urdu-inline" lang="ur" dir="rtl">ضرور رکیں</span>)</span>
+                </span>
+                <span class="waqf-legend-item">
+                  <strong class="waqf-badge waqf-better-stop" lang="ar">ط</strong>
+                  <span>Stop (<span class="urdu-inline" lang="ur" dir="rtl">ٹھہریں</span>)</span>
+                </span>
+                <span class="waqf-legend-item">
+                  <strong class="waqf-badge waqf-slow" lang="ar">ج</strong>
+                  <span>Slow (<span class="urdu-inline" lang="ur" dir="rtl">آہستہ</span>)</span>
+                </span>
+                <span class="waqf-legend-item">
+                  <strong class="waqf-badge waqf-continue" lang="ar">صلے</strong>
+                  <span>Go (<span class="urdu-inline" lang="ur" dir="rtl">جاری رکھیں</span>)</span>
+                </span>
+                <span class="waqf-legend-item">
+                  <strong class="waqf-badge waqf-nostop" lang="ar">لا</strong>
+                  <span>No Stop (<span class="urdu-inline" lang="ur" dir="rtl">نہ رکیں</span>)</span>
+                </span>
+                <span class="waqf-legend-item">
+                  <strong class="waqf-badge waqf-ayah-num urdu-verse-badge" lang="ur" dir="rtl">﴿۱﴾</strong>
+                  <span>Urdu Verse Number</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search Results List -->
+          <div id="search-results-container" class="verse-list-stack" aria-live="polite">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3.5: Quranly Night Recitation Schedule & Sunnah Before-Sleep Sanctuary -->
+      <section id="night-recitation" class="section-block">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="section-kicker">Sunnah Before-Sleep Routine &middot; الورد الليلي</div>
+              <h2 class="section-title">Scheduled Night Recitation</h2>
+            </div>
+
+            <!-- Night Schedule Controls -->
+            <div class="night-schedule-controls">
+              <div class="night-time-picker-box">
+                <label for="night-schedule-time" class="filter-label">Night Schedule:</label>
+                <input
+                  type="time"
+                  id="night-schedule-time"
+                  class="select-control tabular-nums"
+                  value="21:30"
+                  aria-label="Scheduled Night Recitation Time"
+                />
+              </div>
+              <button type="button" id="toggle-night-reminder-btn" class="btn-secondary">
+                Reminder: Active
+              </button>
+              <button type="button" id="play-night-routine-btn" class="btn-primary">
+                Play Night Recitation
+              </button>
+            </div>
+          </div>
+
+          <!-- Night Schedule Status Banner -->
+          <div class="surface-card night-banner-card">
+            <div class="night-banner-split">
+              <div>
+                <div class="card-kicker">
+                  <span>Quranly Night Sanctuary</span>
+                  <span class="meta-sep" aria-hidden="true">&middot;</span>
+                  <span id="night-routine-progress-text" class="tabular-nums">0 of 6 Night Surahs Completed Tonight</span>
+                </div>
+                <h3 class="night-banner-heading">
+                  Guard your night with Surah Al-Mulk &amp; the Prophetic sleep remembrances.
+                </h3>
+                <p class="night-banner-sub">
+                  The Prophet ﷺ never slept until he recited Surah As-Sajdah and Surah Al-Mulk, and commended the last two verses of Surah Al-Baqarah and Ayat al-Kursi every night.
+                </p>
+              </div>
+              <div class="night-countdown-panel">
+                <span class="countdown-label" id="night-schedule-status-label">Next Scheduled Recitation</span>
+                <span class="countdown-clock tabular-nums" id="night-schedule-countdown">Tonight at 21:30</span>
+                <span class="stat-label" id="night-reciter-caption">Reciter: Sheikh As-Sudais</span>
+              </div>
+            </div>
+
+            <!-- 6 Sunnah Night Recitation Cards Grid -->
+            <div id="night-routine-grid" class="night-routine-grid">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Complete 114 Chapters Directory & Full Quran Surah Reader -->
+      <section id="surah-reader" class="section-block">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="section-kicker">All 114 Chapters &amp; 6,236 Ayahs &middot; المصحف الكامل</div>
+              <h2 class="section-title">Complete Quran Chapter Index &amp; Reader</h2>
+            </div>
+
+            <!-- Reader Controls: Surah Selector, Ayah Jumper, Reciter Selector, Font Size -->
+            <div class="reader-toolbar">
+              <div class="control-group">
+                <label for="surah-select" class="sr-only">Choose Surah (1–114)</label>
+                <select id="surah-select" class="select-control" aria-label="Choose Surah (1 to 114)">
+                  <!-- Populated with all 114 Surahs by app.js -->
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="ayah-jump-select" class="sr-only">Jump to Ayah</label>
+                <select id="ayah-jump-select" class="select-control tabular-nums" aria-label="Jump to Ayah Number">
+                  <option value="1">Ayah 1</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="reciter-select" class="sr-only">Choose Reciter</label>
+                <select id="reciter-select" class="select-control" aria-label="Choose Reciter">
+                  <option value="192/ar.abdurrahmaansudais|Sheikh Abdur-Rahman As-Sudais|As-Sudais">Reciter: Sheikh As-Sudais (Makkah)</option>
+                  <option value="128/ar.mahermuaiqly|Sheikh Maher Al-Muaiqly|Al-Muaiqly">Reciter: Sheikh Maher Al-Muaiqly</option>
+                  <option value="192/ar.abdulbasitmurattal|Sheikh Abdul Basit Abdus Samad|Abdul Basit">Reciter: Sheikh Abdul Basit</option>
+                  <option value="128/ar.husary|Sheikh Mahmoud Khalil Al-Husary|Al-Husary">Reciter: Sheikh Al-Husary</option>
+                  <option value="64/ar.saoodshuraym|Sheikh Saud Ash-Shuraim|Ash-Shuraim">Reciter: Sheikh Ash-Shuraim</option>
+                  <option value="128/ar.alafasy|Sheikh Mishary Rashid Alafasy|Alafasy">Reciter: Mishary Rashid Alafasy</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="reader-arabic-font-select" class="sr-only">Arabic Font Style</label>
+                <select id="reader-arabic-font-select" class="select-control" aria-label="Arabic Font Style">
+                  <option value="amiri">Script: Amiri Uthmani</option>
+                  <option value="scheherazade">Script: Scheherazade Mushaf</option>
+                  <option value="lateef">Script: Lateef Indo-Pak</option>
+                  <option value="notonaskh">Script: Noto Naskh Clear</option>
+                  <option value="reemkufi">Script: Reem Kufi</option>
+                </select>
+              </div>
+
+              <div class="segmented-filter-group" role="group" aria-label="Arabic Font Size">
+                <button type="button" class="filter-tab" data-fontsize="xs" title="Extra Small (85%)">XS</button>
+                <button type="button" class="filter-tab" data-fontsize="sm" title="Small (92%)">A-</button>
+                <button type="button" class="filter-tab active" data-fontsize="md" title="Medium (100%)">A</button>
+                <button type="button" class="filter-tab" data-fontsize="lg" title="Large (120%)">A+</button>
+                <button type="button" class="filter-tab" data-fontsize="xl" title="Extra Large (140%)">XL</button>
+              </div>
+
+              <button type="button" id="surah-autoplay-btn" class="btn-primary autoplay-toolbar-btn" aria-pressed="false">
+                <span class="autoplay-pulse-dot" id="toolbar-autoplay-dot" aria-hidden="true"></span>
+                <span id="surah-autoplay-btn-label">Auto-Play Surah</span>
+              </button>
+
+              <button type="button" id="toggle-chapter-grid-btn" class="btn-secondary">
+                Browse All 114 Chapters
+              </button>
+
+              <button type="button" id="complete-surah-session-btn" class="btn-secondary">
+                Mark Surah Read
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive 114-Chapter Directory Browser -->
+          <div id="all-chapters-browser" class="surface-card chapters-browser-card">
+            <div class="chapters-browser-top">
+              <div class="segmented-filter-group" id="chapter-filter-tabs" role="tablist" aria-label="Filter 114 Surahs">
+                <button type="button" class="filter-tab active" data-ch-filter="all">All 114 Chapters (6,236 Ayahs)</button>
+                <button type="button" class="filter-tab" data-ch-filter="Meccan">Meccan (86)</button>
+                <button type="button" class="filter-tab" data-ch-filter="Medinan">Medinan (28)</button>
+                <button type="button" class="filter-tab" data-ch-filter="juz30">Juz 30 (78–114)</button>
+              </div>
+              <input
+                type="search"
+                id="chapter-search-input"
+                class="text-input chapter-filter-input"
+                placeholder="Filter 114 chapters by name or number (e.g. 36, Kahf, Baqarah, Mulk)..."
+                aria-label="Filter 114 Quran chapters"
+              />
+            </div>
+            <div id="chapters-grid-container" class="chapters-directory-grid">
+              <!-- All 114 Chapters rendered by app.js -->
+            </div>
+          </div>
+
+          <div class="surface-card reader-canvas" id="active-reader-canvas">
+            <!-- Surah Banner Header -->
+            <div class="surah-banner" id="reader-surah-header">
+              <div class="surah-banner-meta" id="reader-surah-meta">
+                Surah 1 &middot; Meccan &middot; 7 Verses
+              </div>
+              <h3 class="surah-banner-title" id="reader-surah-title">Al-Fatihah — The Opening</h3>
+              <p class="bismillah-calligraphy" id="reader-bismillah" dir="rtl" lang="ar">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+              </p>
+
+              <!-- Sequential Auto-Play & Soft Gold Highlight Control Bar -->
+              <div class="surah-autoplay-banner-strip">
+                <button type="button" id="banner-autoplay-btn" class="btn-primary btn-sm">
+                  &#9654; Start Sequential Auto-Play
+                </button>
+                <button
+                  type="button"
+                  id="toggle-autoscroll-gold-btn"
+                  class="btn-secondary btn-sm"
+                  aria-pressed="true"
+                >
+                  Auto-Scroll &amp; Gold Highlight: On
+                </button>
+                <span class="autoplay-status-caption tabular-nums" id="reader-autoplay-status">
+                  Ready for sequential verse-by-verse recitation
+                </span>
+              </div>
+
+              <div class="reader-waqf-mini-bar">
+                <span><strong class="waqf-badge waqf-stop" lang="ar">مـ</strong> Stop</span>
+                <span class="meta-sep">&middot;</span>
+                <span><strong class="waqf-badge waqf-better-stop" lang="ar">ط</strong> Stop</span>
+                <span class="meta-sep">&middot;</span>
+                <span><strong class="waqf-badge waqf-slow" lang="ar">ج</strong> Slow</span>
+                <span class="meta-sep">&middot;</span>
+                <span><strong class="waqf-badge waqf-continue" lang="ar">صلے</strong> Go</span>
+                <span class="meta-sep">&middot;</span>
+                <span><strong class="waqf-badge waqf-nostop" lang="ar">لا</strong> No Stop</span>
+                <span class="meta-sep">&middot;</span>
+                <span><strong class="waqf-badge waqf-ayah-num urdu-verse-badge" lang="ur" dir="rtl">﴿۱﴾</strong> Urdu Verse Number</span>
+              </div>
+            </div>
+
+            <!-- Reader Ayahs Feed -->
+            <div id="reader-ayahs-container" class="reader-ayahs-list">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <!-- Reader Footer Pagination / Load All Ayahs Control -->
+            <div id="reader-pagination-bar" class="reader-pagination-bar hidden">
+              <span id="reader-showing-count" class="tabular-nums">Showing 1–50 of 286 Ayahs</span>
+              <div class="habit-actions-row">
+                <button type="button" id="load-more-ayahs-btn" class="btn-secondary">
+                  Load Next 50 Ayahs
+                </button>
+                <button type="button" id="load-all-ayahs-btn" class="btn-primary">
+                  Show All Ayahs in Surah
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Saved Bookmarks & Personal Reflections -->
+      <section id="saved-verses" class="section-block">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="section-kicker">Personal Journal &amp; Sanctuary</div>
+              <h2 class="section-title">Saved Verses &amp; Reflections</h2>
+            </div>
+            <div>
+              <button type="button" id="add-reflection-btn" class="btn-secondary">
+                Write Reflection Note
+              </button>
+            </div>
+          </div>
+
+          <div id="bookmarks-container" class="bookmarks-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Audio Player Bar (Appears when reciting a verse) -->
+    <div id="audio-player-bar" class="audio-bar hidden" role="region" aria-label="Quran Audio Recitation Player">
+      <div class="container audio-bar-inner">
+        <div class="audio-meta">
+          <span class="audio-gold-live-pill">Reciting</span>
+          <span class="audio-playing-title" id="audio-track-title">Surah Al-Fatihah &middot; 1:1</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span class="audio-reciter" id="audio-reciter-name">Sheikh Abdur-Rahman As-Sudais</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span class="audio-progress-badge tabular-nums" id="audio-playlist-progress">Verse 1 of 7</span>
+        </div>
+        <div class="audio-actions">
+          <button
+            type="button"
+            id="audio-autoplay-toggle-btn"
+            class="btn-text-action"
+            aria-pressed="true"
+            title="Toggle sequential auto-play of the next verse"
+          >
+            Auto-Play Next: On
+          </button>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <button type="button" id="audio-prev-btn" class="btn-text-control">Previous Ayah</button>
+          <button type="button" id="audio-play-pause-btn" class="btn-primary btn-sm">Pause</button>
+          <button type="button" id="audio-next-btn" class="btn-text-control">Next Ayah</button>
+          <button type="button" id="audio-close-btn" class="btn-text-control" aria-label="Close audio player">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Log Daily Reading & Adjust Goal -->
+    <div id="reading-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="surface-card modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title" class="modal-title">Log Daily Quran Reading</h3>
+          <button type="button" id="close-modal-btn" class="btn-text-control" aria-label="Close modal">Close</button>
+        </div>
+        <form id="log-reading-form" class="modal-form">
+          <div class="form-field">
+            <label for="verses-logged-input" class="field-label">Verses Read in This Session</label>
+            <input
+              type="number"
+              id="verses-logged-input"
+              class="text-input tabular-nums"
+              min="1"
+              max="500"
+              value="10"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="minutes-logged-input" class="field-label">Minutes Spent Reflecting</label>
+            <input
+              type="number"
+              id="minutes-logged-input"
+              class="text-input tabular-nums"
+              min="1"
+              max="300"
+              value="15"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="daily-goal-input" class="field-label">Daily Verse Goal Target</label>
+            <input
+              type="number"
+              id="daily-goal-input"
+              class="text-input tabular-nums"
+              min="5"
+              max="200"
+              value="20"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="reflection-note-input" class="field-label">Personal Reflection or Tadabbur (Optional)</label>
+            <textarea
+              id="reflection-note-input"
+              class="text-input textarea-input"
+              rows="3"
+              placeholder="Write a quiet takeaway from the verses you read today..."
+            ></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="cancel-modal-btn" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-primary">Save Session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast-notification" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Quiet Editorial Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <span class="footer-brand">Qalb &amp; Quran</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span class="footer-highlight-span">
+            Crafted by <strong class="footer-key-point">Md Atif Hussain</strong> &middot; Plain HTML, CSS &amp; JS &middot; <em class="footer-key-accent">Daily Habit, Accurate Salah &amp; Quranic Reflection</em>
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="#habit-dashboard" class="footer-link">Daily Habit</a>
+          <a href="#prayer-times" class="footer-link">Prayer Times</a>
+          <a href="#verse-search" class="footer-link">Verse Search</a>
+          <a href="#surah-reader" class="footer-link">Surah Reader</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

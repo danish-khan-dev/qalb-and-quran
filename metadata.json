@@ -1,0 +1,6 @@
+{
+  "name": "Qalb & Quran — Daily Quran Habit, Prayer Times & Verse Search",
+  "description": "A serene, framework-free Islamic web companion inspired by Quranly, featuring daily Quran reading habits, accurate prayer times with live countdowns, and full verse search in plain HTML, CSS, and JavaScript.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
